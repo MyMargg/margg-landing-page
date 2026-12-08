@@ -45,7 +45,7 @@ function escJson(obj) {
 }
 
 export function buildHead(
-  { seo = {}, footer = {}, blocks = {}, analytics = {} },
+  { seo = {}, footer = {} },
   styleTags = "",
   { url: reqUrl = "/" } = {},
 ) {
@@ -69,7 +69,7 @@ export function buildHead(
   let description = defaultDescription;
   let keywords = defaultKeywords;
   let ogImage = defaultOgImage;
-  let canonicalUrl = siteUrl;
+  let canonicalUrl;
   let extraSchemas = "";
 
   const slug = reqUrl.replace(/^\//, "").replace(/\/$/, "");
@@ -128,8 +128,8 @@ export function buildHead(
     logo: {
       "@type": "ImageObject",
       url: `${url}/logo.png`,
-      width: 200,
-      height: 60,
+      width: 541,
+      height: 160,
     },
     image: ogImage,
     description,
@@ -171,21 +171,13 @@ export function buildHead(
     sameAs: (footer.socialLinks ?? []).map((s) => s.url).filter(Boolean),
   };
 
-  // ── JSON-LD: WebSite with SearchAction ──────────────────────────────────────
+  // ── JSON-LD: WebSite ──────────────────────────────────────────────────────────
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Margg",
     url,
     description,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${url}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 
   // ── JSON-LD: SoftwareApplication ────────────────────────────────────────────
@@ -196,49 +188,25 @@ export function buildHead(
     url,
     description,
     applicationCategory: appCategory,
-    operatingSystem: "Web, Android, iOS",
+    operatingSystem: "Web", // iOS/Android are not launched yet
     offers: {
       "@type": "Offer",
       price: "0",
       priceCurrency: "INR",
       availability: "https://schema.org/InStock",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      ratingCount: analytics.stats?.[1]?.value?.replace(/\D/g, "") ?? "1000",
-      bestRating: "5",
-    },
     author: { "@type": "Organization", name: "Margg Private Limited" },
   };
 
-  // ── JSON-LD: ItemList of learning features ──────────────────────────────────
-  const featureLabels = {
-    roadmap: "Roadmap Based Learning",
-    mentorship: "One-on-One Mentorship",
-    interviewPrep: "Interview Prep Materials",
-    jobBoard: "Job Board",
-    projects: "Projects",
-    resume: "Resume Builder",
-    skills: "Skills Assessment",
-    streaks: "Streaks & Consistency Tracking",
-    certifications: "Certifications",
-    community: "Peer Community",
-    focusTimer: "Focus Timer",
-  };
-  const blockEntries = Object.entries(blocks).filter(([, v]) => v?.title);
+  // ── JSON-LD: ItemList of learning features (matches the landing page's feature grid) ──
+  const features = ["Career roadmaps", "Weekly modules", "Coding practice with a real code runner", "Quizzes and flashcards", "Streaks, XP and badges", "Mock interviews with MARK", "Certificates", "Focus timer"];
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Margg Platform Features",
     description: "Core features of the Margg LMS for college students",
-    numberOfItems: blockEntries.length,
-    itemListElement: blockEntries.map(([key, val], i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: val.title ?? featureLabels[key] ?? key,
-      url: `${url}#${key}`,
-    })),
+    numberOfItems: features.length,
+    itemListElement: features.map((name, i) => ({ "@type": "ListItem", position: i + 1, name, url: `${url}/#features` })),
   };
 
   return `

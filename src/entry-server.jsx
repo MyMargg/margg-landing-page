@@ -18,6 +18,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { ServerStyleSheet } from "styled-components";
 
 import appReducer from "./store/appSlice";
+import userReducer from "./landing/app/shims/store/userSlice";
 import contentReducer, { contentSucceeded } from "./store/contentSlice";
 import App from "./App.jsx";
 
@@ -27,6 +28,7 @@ export async function render(url, content) {
     reducer: {
       app: appReducer,
       content: contentReducer,
+      user: userReducer,
     },
   });
 

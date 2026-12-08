@@ -18,6 +18,6 @@ export const MEDIA_QUERIES = {
 
 // Typography
 export const FONTS = {
-  heading: '"Bebas Neue", sans-serif',
-  body: '"Inter", sans-serif',
+  heading: '"Lato", sans-serif',
+  body: '"Lato", sans-serif',
 };

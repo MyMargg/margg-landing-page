@@ -29,6 +29,7 @@
 
 import express from "express";
 import compression from "compression";
+import { createHash } from "crypto";
 import { readFileSync } from "fs";
 import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -48,6 +49,44 @@ function serializeState(state) {
     .replace(/\//g, "\\u002f");
 }
 
+// Runs in <head> before first paint. Takes over scroll restoration (the page restores the reader's section itself,
+// see src/landing/scrollMemory.js) and decides whether the cinematic intro plays:
+//   INTRO_MODE=session (default) once per browser session · always · off
+//   ?intro=1 or the dev switch (localStorage margg-intro-always=1) force it on reload.
+// Never for reduced motion or crawlers.
+const INTRO_MODE = ["always", "off"].includes(process.env.INTRO_MODE) ? process.env.INTRO_MODE : "session";
+const INTRO_GATE = `try{history.scrollRestoration="manual";${INTRO_MODE === "off" ? "" : `var a=${INTRO_MODE === "always"}||localStorage.getItem("margg-intro-always")==="1"||/[?&]intro=1/.test(location.search);if((a||!sessionStorage.getItem("margg-intro"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))document.documentElement.classList.add("intro")`}}catch(e){}`;
+const INTRO_GATE_HASH = createHash("sha256").update(INTRO_GATE).digest("base64");
+
+// Production security headers. The only inline script (preloaded state) is allowed by its hash, so the
+// policy stays valid when a CDN caches the HTML (a per-request nonce would not).
+const API_ORIGINS = ["https://api.margg.xyz", "https://api.diwaytech.in", process.env.VITE_CORE_URL].filter(Boolean);
+function securityHeaders(inlineScript) {
+  const hash = createHash("sha256").update(inlineScript).digest("base64");
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' 'sha256-${hash}' 'sha256-${INTRO_GATE_HASH}' https://*.posthog.com`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    `connect-src 'self' ${API_ORIGINS.join(" ")} https://*.posthog.com https://*.sentry.io`,
+    "worker-src 'self' blob:",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+  ].join("; ");
+  return {
+    "Content-Security-Policy": csp,
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+  };
+}
+
 // ── App factory ───────────────────────────────────────────────────────────────
 // Instantiated once and reused across requests (important for Vercel cold-start)
 
@@ -57,13 +96,15 @@ let prodTemplate;
 
 async function createApp() {
   const app = express();
+  app.disable("x-powered-by");
   app.use(compression());
 
   if (!isProduction) {
     // ── DEV: Vite middleware handles HMR + module transforms ─────────────────
     const { createServer: createViteServer } = await import("vite");
     vite = await createViteServer({
-      server: { middlewareMode: true },
+      // Own HMR port: student-web's Vite already uses the default 24678 locally.
+      server: { middlewareMode: true, hmr: { port: 24679 } },
       appType: "custom",
     });
     app.use(vite.middlewares);
@@ -130,25 +171,25 @@ async function createApp() {
       const headInjection = buildHead(content, styleTags, { url });
 
       // 5. Assemble final HTML
+      const stateScript = `window.__PRELOADED_STATE__=${serializeState(state)}`;
       const html = template
+        .replace("<!--intro-gate-->", `<script>${INTRO_GATE}</script>`)
         .replace("<!--ssr-head-->", headInjection)
         .replace("<!--ssr-html-->", appHtml)
-        .replace(
-          "<!--ssr-state-->",
-          `<script>window.__PRELOADED_STATE__=${serializeState(state)}</script>`,
-        );
+        .replace("<!--ssr-state-->", `<script>${stateScript}</script>`);
 
       res.status(200).set({
-        "Content-Type": "text/html",
+        "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
         "X-Content-Type-Options": "nosniff",
+        ...(isProduction ? securityHeaders(stateScript) : {}),
       }).end(html);
     } catch (err) {
       if (!isProduction && vite) {
         vite.ssrFixStacktrace(err);
       }
       console.error("[server] render error:", err);
-      res.status(500).end(err.message);
+      res.status(500).end(isProduction ? "Something went wrong. Please reload the page." : err.message);
     }
   });
 

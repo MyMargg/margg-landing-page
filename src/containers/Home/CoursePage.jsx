@@ -9,8 +9,8 @@ import React from "react";
 import { useParams, Link } from "react-router-dom";
 import styled from "styled-components";
 import { FONTS, MAX_CONTENT_WIDTH, MEDIA_QUERIES } from "@constants";
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import Navbar from "@/landing/Nav";
+import Footer from "@/landing/Footer";
 import coursesData from "@content/courses.json";
 
 /* ━━━━ Styled Components ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
