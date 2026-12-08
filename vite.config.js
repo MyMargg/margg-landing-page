@@ -43,7 +43,9 @@ export default defineConfig(({ isSsrBuild }) => ({
   ssr: {
     // styled-components ships CJS; force Vite to bundle + ESM-ify it in SSR
     // so `styled.div`, `styled.section`, etc. resolve correctly server-side
-    noExternal: ["styled-components", "react-loader-spinner"],
+    // Bundle every dependency into the server build: Vercel's file tracing misses some ESM entry points
+    // (react-router-dom), and a self-contained entry-server.js needs no node_modules at runtime.
+    noExternal: true,
   },
   server: {
     port: 9000,
