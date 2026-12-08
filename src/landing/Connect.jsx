@@ -114,7 +114,7 @@ export default function Connect() {
   return (
     <section id="connect" className="section relative rounded-t-[2.5rem] bg-violet-50 text-ink" aria-labelledby="connect-title">
       <div className="wrap">
-        <SectionHead index="04" label="Connect with us" id="connect-title" light
+        <SectionHead index="05" label="Connect with us" id="connect-title" light
           title={<>Let’s find <span className="text-violet-600">your route.</span></>}>
           Student, tutor or college: tell us who you are. Our team reads every message and replies by email.
         </SectionHead>

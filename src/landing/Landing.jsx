@@ -6,6 +6,7 @@ import Story from "./story/Story";
 import Index from "./sections/Index";
 import Apps from "./Apps";
 import Beta from "./Beta";
+import Faq from "./sections/Faq";
 import Connect from "./Connect";
 import Footer from "./Footer";
 import ComingSoonDialog from "./ComingSoonDialog";
@@ -35,6 +36,7 @@ export default function Landing() {
         <Index />
         <Apps onComingSoon={openSoon} />
         <Beta />
+        <Faq />
         <Connect />
       </main>
       <Footer />

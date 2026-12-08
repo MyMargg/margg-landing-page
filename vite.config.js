@@ -7,7 +7,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vite.dev/config/
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ isSsrBuild, command }) => ({
   // Must be "/" for SSR – relative paths break server-rendered asset URLs
   base: "/",
   plugins: [react(), tailwindcss()],
@@ -45,7 +45,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     // so `styled.div`, `styled.section`, etc. resolve correctly server-side
     // Bundle every dependency into the server build: Vercel's file tracing misses some ESM entry points
     // (react-router-dom), and a self-contained entry-server.js needs no node_modules at runtime.
-    noExternal: true,
+    // Dev SSR loads CommonJS deps (react) natively, so bundle only for builds.
+    noExternal: command === "build" ? true : ["styled-components", "react-loader-spinner"],
   },
   server: {
     port: 9000,

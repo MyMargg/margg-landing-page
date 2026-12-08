@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Reveal, SectionHead } from "../ui";
 import {
   CodeW,
@@ -22,7 +22,13 @@ const STEPS = [
   { ch: 3, W: TodayApp, title: "A plan for today", body: "Home tells you exactly what to do next: three small wins for the day, a focus timer, and notifications when something new arrives.", points: ["Today’s plan: three small wins", "Focus timer that never leaves the course", "Notifications for modules, replies and badges"] },
 ];
 
+// The app moments are decorative (inert, aria-hidden) and full of sample data, so they render in the browser
+// only: crawlers index the real walkthrough text, not sample names or the app's own headings.
+const noop = () => () => {};
+const useOnClient = () => useSyncExternalStore(noop, () => true, () => false);
+
 export default function Story() {
+  const client = useOnClient();
   const [active, setActive] = useState(0);
   const steps = useRef([]);
 
@@ -66,7 +72,7 @@ export default function Story() {
                   </ul>
                   {/* Phones and tablets: the moment sits under its text */}
                   <div className="stage-frame relative mt-8 h-[30rem] overflow-hidden lg:hidden" aria-hidden="true" inert>
-                    <W on={active === i} />
+                    {client && <W on={active === i} />}
                   </div>
                 </li>
               );
@@ -88,7 +94,7 @@ export default function Story() {
                 <div className="relative flex-1">
                   {STEPS.map(({ W, title }, i) => (
                     <div key={title} className={`absolute inset-0 transition-[opacity,transform,filter] duration-700 ease-[var(--ease-out-expo)] ${active === i ? "opacity-100" : "pointer-events-none scale-[0.97] opacity-0 blur-sm"}`}>
-                      <W on={active === i} />
+                      {client && <W on={active === i} />}
                     </div>
                   ))}
                 </div>

@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
   // src/landing/app is vendored from student-web unchanged (see its README); it is linted there.
-  { ignores: ['dist', 'src/landing/app/**'] },
+  { ignores: ['dist', '.vercel', 'src/landing/app/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {

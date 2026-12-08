@@ -54,8 +54,8 @@
     ]
   },
   "seo": {
-    "title": "MARGG – Curated routes for curious minds | Roadmap-based learning for college students",
-    "description": "MARGG turns college learning into a route you can follow: roadmaps, weekly modules, real coding practice, streaks, badges, mock interviews and certificates. Now in beta testing.",
+    "title": "MARGG – Career Roadmaps, Coding Practice & Mock Interviews for College Students",
+    "description": "MARGG gives college students a career roadmap, weekly modules, real coding practice in 5 languages, AI mock interviews and certificates. Now in beta in India.",
     "keywords": "roadmap based courses, best LMS application in south india, Gagan's application, Margg, LMS for college students, learning management system India, mentorship platform, interview prep, career placement, roadmap learning, college learning app, online education India, skill development, structured learning paths, best online courses India, South India LMS, Bangalore LMS, Tirupati education platform, curated learning roadmaps, coding bootcamp India, one-on-one mentorship India, resume builder for students, job placement LMS, streaks based learning, certification courses India, Margg Private Limited, MarggLive, best e-learning platform India",
     "author": "Margg Private Limited",
     "robots": "index, follow",
@@ -66,5 +66,35 @@
     "themeColor": "#090215",
     "foundingYear": "2023",
     "appCategory": "EducationApplication"
-  }
+  },
+  "faq": [
+    {
+      "q": "What is MARGG?",
+      "a": "MARGG is a learning platform for college students. It turns your degree into a route you can follow: a career roadmap, weekly modules, coding practice, quizzes, flashcards, AI mock interviews and certificates, in one web app."
+    },
+    {
+      "q": "Who is MARGG for?",
+      "a": "College and university students who want to become job-ready, tutors who want to teach across campuses, and colleges that want structured, trackable learning for their students."
+    },
+    {
+      "q": "How do I join MARGG as a student?",
+      "a": "MARGG is in beta testing. Register for the student beta on the beta page, or join through your college if it already uses MARGG; your college gives you an organisation code to sign in."
+    },
+    {
+      "q": "Is there a MARGG mobile app?",
+      "a": "The MARGG web app works on any phone, tablet or laptop browser today. Native iOS and Android apps are in development and launching soon."
+    },
+    {
+      "q": "Which programming languages can I practise on MARGG?",
+      "a": "Coding problems can be solved in JavaScript, Python, C, C++ and Java. Your code runs against real test cases in the browser."
+    },
+    {
+      "q": "What is MARK on MARGG?",
+      "a": "MARK is MARGG's AI interviewer. He asks questions for the role you choose, listens while you answer out loud, and gives feedback on every answer."
+    },
+    {
+      "q": "How can my college bring MARGG to campus?",
+      "a": "Use the contact form on this page and choose College or university. Our team replies by email to set up a walkthrough."
+    }
+  ]
 }
