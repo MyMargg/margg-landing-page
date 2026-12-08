@@ -4,7 +4,8 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  // src/landing/app is vendored from student-web unchanged (see its README); it is linted there.
+  { ignores: ['dist', 'src/landing/app/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -30,4 +31,6 @@ export default [
       ],
     },
   },
+  // The SSR server, its helpers and the deploy script run in Node.
+  { files: ['server.js', 'server/**/*.js', 'deploy.js', 'vite.config.js'], languageOptions: { globals: globals.node } },
 ]

@@ -4,15 +4,10 @@
     "paths": {
       "@/*": ["src/*"],
       "@assets/*": ["src/assets/*"],
-      "@components/*": ["src/components/*"],
       "@constants": ["src/constants"],
       "@constants/*": ["src/constants/*"],
       "@containers/*": ["src/containers/*"],
-      "@hooks/*": ["src/hooks/*"],
-      "@services/*": ["src/services/*"],
       "@store/*": ["src/store/*"],
-      "@styles/*": ["src/styles/*"],
-      "@utils/*": ["src/utils/*"],
       "@content": ["src/content"],
       "@content/*": ["src/content/*"]
     }

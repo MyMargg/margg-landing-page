@@ -1,0 +1,187 @@
+/* Cinematic intro. Hidden unless the head gate added html.intro (first visit this session, motion allowed). */
+.intro-overlay { display: none; }
+
+html.intro .intro-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 50%, #12052a 0%, #05010d 70%);
+  color: #fff;
+  cursor: pointer;
+  /* Failsafe: if the script never runs, the page is never left behind a black screen. */
+  animation: intro-failsafe 0.5s 8s forwards;
+}
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+html.intro { overflow: hidden; }
+
+/* The hero waits for the intro: its entrance starts as the camera pushes through (≈5.4 s), or at once on skip. */
+html.intro .hero .rise,
+html.intro .hero .word { animation-delay: calc(var(--d, 0ms) + 5.2s); }
+html.intro .hero .moment > .panel { animation-delay: calc(5.6s + var(--i) * 140ms), calc(var(--i) * -1.5s); }
+
+.intro-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(75% 65% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+}
+.intro-grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+
+/* Anamorphic letterbox (≈2.39:1 feel) */
+.intro-bar { position: absolute; left: 0; right: 0; height: 11vh; background: #000; z-index: 3; }
+.intro-bar-top { top: 0; transform-origin: top; }
+.intro-bar-bottom { bottom: 0; transform-origin: bottom; }
+
+/* Title cards: hard cuts, wide tracking, slight blur-in */
+.intro-cards { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; }
+.intro-card-slot { grid-area: 1 / 1; position: relative; display: grid; place-items: center; width: 100%; }
+.intro-card {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  will-change: clip-path, transform;
+  opacity: 0;
+  margin: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 5.4vw, 5rem);
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 40px rgba(176, 149, 227, 0.55);
+}
+.intro-card.is-final {
+  font-size: clamp(2.6rem, 10vw, 9rem);
+  background: linear-gradient(100deg, #ffffff 0%, #d3c4ef 35%, #ffb27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 30px rgba(255, 178, 122, 0.35));
+}
+
+/* The light that wipes each title card in */
+.intro-glint {
+  grid-area: 1 / 1;
+  width: clamp(10px, 1.4vw, 26px);
+  height: clamp(5rem, 22vh, 14rem);
+  visibility: hidden;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, #fff 35%, #fff 65%, transparent);
+  box-shadow: 0 0 24px 6px rgba(211, 196, 239, 0.9), 0 0 90px 30px rgba(106, 46, 224, 0.55);
+  filter: blur(1.5px);
+}
+.intro-dip { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: #fff; }
+.intro-flash { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff 0%, #e5dcf6 35%, #6a2ee0 100%); }
+.intro-flare {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  height: 3px;
+  z-index: 4;
+  opacity: 0;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, transparent 0%, rgba(120, 170, 255, 0.0) 10%, rgba(140, 190, 255, 0.9) 45%, #fff 50%, rgba(140, 190, 255, 0.9) 55%, rgba(120, 170, 255, 0) 90%, transparent 100%);
+  box-shadow: 0 0 24px 6px rgba(120, 170, 255, 0.6), 0 0 80px 20px rgba(106, 46, 224, 0.45);
+  pointer-events: none;
+}
+
+/* Title: mark + wordmark + tagline */
+.intro-title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  pointer-events: none;
+}
+.intro-mark { position: relative; width: clamp(5.5rem, 13vw, 10rem); aspect-ratio: 1; visibility: hidden; }
+.intro-symbol { position: relative; width: 100%; height: 100%; filter: drop-shadow(0 0 40px rgba(176, 149, 227, 0.75)); }
+.intro-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.95) 50%, transparent 65%) 120% 0 / 260% 100% no-repeat;
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  mix-blend-mode: screen;
+}
+.intro-split { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: 0; }
+.intro-split-r { filter: brightness(1.2) sepia(1) hue-rotate(-50deg) saturate(6); }
+.intro-split-b { filter: brightness(1.2) sepia(1) hue-rotate(170deg) saturate(6); }
+.intro-word {
+  margin: 0;
+  padding-left: 0.32em; /* balance the trailing letter-spacing */
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  letter-spacing: 0.32em;
+  line-height: 1;
+}
+.intro-letter { display: inline-block; visibility: hidden; }
+.intro-tag {
+  margin: 0;
+  visibility: hidden;
+  font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(211, 196, 239, 0.85);
+}
+
+.intro-beta {
+  margin: 0.4rem 0 0;
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 213, 180, 0.35);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #93d5b4;
+}
+.intro-beta span { width: 0.4rem; height: 0.4rem; border-radius: 999px; background: #93d5b4; box-shadow: 0 0 10px #93d5b4; }
+
+.intro-skip {
+  visibility: visible; /* hidden by the inline critical CSS until these styles load */
+  position: absolute;
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: calc(11vh + 1rem);
+  z-index: 5;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+}
+.intro-skip:hover { background: rgba(255, 255, 255, 0.14); }
+@media (max-width: 480px) {
+  .intro-tag { padding-inline: 1.5rem; text-align: center; letter-spacing: 0.14em; line-height: 1.6; }
+}

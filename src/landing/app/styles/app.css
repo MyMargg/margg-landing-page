@@ -1,0 +1,11 @@
+/* From student-web/src/index.css: global animations the vendored components rely on. */
+.margg-progress-fill {
+  transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .margg-progress-fill { animation: margg-fill-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+@keyframes margg-fill-grow {
+  from { transform: scaleX(0); }
+}

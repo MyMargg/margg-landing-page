@@ -140,7 +140,7 @@ try {
   try {
     await fs.promises.access(path.join(process.cwd(), "./.userconfig"));
     await deployProject(projectConfig);
-  } catch (err) {
+  } catch {
     // User config file not found. Set it up
     console.log("No .userconfig file found");
     const answers = await inquirer.prompt([

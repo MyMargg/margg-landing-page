@@ -1,15 +1,13 @@
 import { Route, Routes } from "react-router-dom";
 
-import Home from "@containers/Home/Home";
+import Landing from "@/landing/Landing";
 import CoursePage from "@containers/Home/CoursePage";
 
-// ContentLoader is no longer needed here –
-// the Express server fetches content before rendering and pre-populates
-// the Redux store (window.__PRELOADED_STATE__) on every request.
+// Content is fetched by the Express server before rendering and preloaded into the Redux store.
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Landing />} />
       <Route path="/:slug" element={<CoursePage />} />
     </Routes>
   );
