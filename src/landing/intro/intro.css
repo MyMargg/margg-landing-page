@@ -185,3 +185,32 @@ html.intro .hero .moment > .panel { animation-delay: calc(5.6s + var(--i) * 140m
 @media (max-width: 480px) {
   .intro-tag { padding-inline: 1.5rem; text-align: center; letter-spacing: 0.14em; line-height: 1.6; }
 }
+
+/* Sound control: mirrors Skip on the left; the equaliser moves only while the score plays. */
+.intro-sound {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.5rem);
+  bottom: calc(11vh + 1rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.intro-sound:hover { background: rgba(255, 255, 255, 0.14); }
+.intro-sound:focus-visible, .intro-skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.intro-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.intro-eq i { width: 3px; height: 4px; border-radius: 1px; background: currentColor; }
+.intro-sound.is-on .intro-eq i { animation: intro-eq 0.7s ease-in-out infinite alternate; }
+.intro-sound.is-on .intro-eq i:nth-child(2) { animation-delay: -0.25s; }
+.intro-sound.is-on .intro-eq i:nth-child(3) { animation-delay: -0.5s; }
+@keyframes intro-eq { from { height: 3px; } to { height: 12px; } }

@@ -9640,6 +9640,29 @@
   "src/landing/intro/introScene.js": [
     "/assets/introScene-D0YKuz45.js"
   ],
+  "src/landing/intro/introSound.js": [
+    "/assets/Margg-CT4M_ONj.webp",
+    "/assets/userIcon-B7m_P5tr.png",
+    "/assets/avatar-j1EKVSG3.png",
+    "/assets/avatar-Bsoygeev.png",
+    "/assets/user-avatar-DXCAx3hN.png",
+    "/assets/avatar-OX9je3qA.png",
+    "/assets/profile-icon-C_s3-BY9.png",
+    "/assets/male-Bvi8-1KJ.png",
+    "/assets/male-journey-33ijI3Zj.png",
+    "/assets/male-ring-BfWS_9Vv.png",
+    "/assets/male-profile-9mSmXhCS.png",
+    "/assets/male-glow-zHs0Mvx1.png",
+    "/assets/bulb-i9l9yp3Q.png",
+    "/assets/badge-4-DfDgmDdp.png",
+    "/assets/badge-5-nOTjSi-u.png",
+    "/assets/trophy-1-Bk2S5Wrx.png",
+    "/assets/rocket-C6mh99gV.png",
+    "/assets/margg-logo-CHAPIQDp.png",
+    "/assets/certificate-sample-CvdJZcDs.jpg",
+    "/assets/phone-screen-2-DEQ8AWQ-.webp",
+    "/assets/margg-symbol-C-k3EMkg.png"
+  ],
   "src/landing/motion.js": [
     "/assets/Margg-CT4M_ONj.webp",
     "/assets/userIcon-B7m_P5tr.png",
