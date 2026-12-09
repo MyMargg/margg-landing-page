@@ -49,13 +49,7 @@ function serializeState(state) {
     .replace(/\//g, "\\u002f");
 }
 
-// Runs in <head> before first paint. Takes over scroll restoration (the page restores the reader's section itself,
-// see src/landing/scrollMemory.js) and decides whether the cinematic intro plays:
-//   INTRO_MODE=session (default) once per browser session · always · off
-//   ?intro=1 or the dev switch (localStorage margg-intro-always=1) force it on reload.
-// Never for reduced motion or crawlers.
-const INTRO_MODE = ["always", "off"].includes(process.env.INTRO_MODE) ? process.env.INTRO_MODE : "session";
-const INTRO_GATE = `try{history.scrollRestoration="manual";${INTRO_MODE === "off" ? "" : `var a=${INTRO_MODE === "always"}||localStorage.getItem("margg-intro-always")==="1"||/[?&]intro=1/.test(location.search);if((a||!sessionStorage.getItem("margg-intro"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))document.documentElement.classList.add("intro")`}}catch(e){}`;
+import { INTRO_GATE } from "./server/introGate.js";
 const INTRO_GATE_HASH = createHash("sha256").update(INTRO_GATE).digest("base64");
 
 // Production security headers. The only inline script (preloaded state) is allowed by its hash, so the
@@ -69,7 +63,7 @@ function securityHeaders(inlineScript) {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
-    `connect-src 'self' ${API_ORIGINS.join(" ")} https://*.posthog.com https://*.sentry.io`,
+    `connect-src 'self' ${API_ORIGINS.join(" ")} https://api.emailjs.com https://script.google.com https://script.googleusercontent.com https://*.posthog.com https://*.sentry.io`,
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",
     "base-uri 'self'",

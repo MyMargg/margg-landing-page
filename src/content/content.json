@@ -20,6 +20,54 @@
       "student": "/general/user-contacts",
       "tutor": "/general/instructor-enquiries",
       "organisation": "/general/organisation-enquiries"
+    },
+    "submissionMode": "emailjs",
+    "_submissionModes": "emailjs = Google Sheet + EmailJS (no backend) · api = service-core /general routes",
+    "googleSheets": {
+      "scriptUrl": "https://script.google.com/macros/s/AKfycbwmmOYKHVpfZEcqWhhAlNr6G7726uUj9WT4cua0i8sSMDQrQbWoBK2jj0Pc1FpRNfuB1g/exec"
+    },
+    "emailjs": {
+      "notifyEmail": "margglive@gmail.com",
+      "accounts": {
+        "account1": {
+          "serviceId": "service_uwxllg6",
+          "publicKey": "sS9pUpAdxxLri3bjO"
+        },
+        "account2": {
+          "serviceId": "service_oq3tfkg",
+          "publicKey": "r9cx6ICX3cdQFxZC9"
+        }
+      },
+      "templates": {
+        "student": {
+          "templateId": "template_n8yn8zn",
+          "account": "account1"
+        },
+        "tutor": {
+          "templateId": "template_a5ox0x9",
+          "account": "account2"
+        },
+        "organisation": {
+          "templateId": "template_qxq0lla",
+          "account": "account2"
+        },
+        "waitlist": {
+          "templateId": "template_ob8hs05",
+          "account": "account1"
+        },
+        "student_thanks": {
+          "templateId": "",
+          "account": "account1"
+        },
+        "tutor_thanks": {
+          "templateId": "",
+          "account": "account2"
+        },
+        "organisation_thanks": {
+          "templateId": "",
+          "account": "account2"
+        }
+      }
     }
   },
   "footer": {

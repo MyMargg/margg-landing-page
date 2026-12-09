@@ -7,3 +7,7 @@ node_modules
 .env.*.local
 .vercel
 .env*
+
+# GoDaddy deploy: credentials and the static export
+.env.deploy
+dist/godaddy/

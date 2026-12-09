@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "deploy:stage": "cross-env VITE_APP_ENV=staging npm run build && node deploy.js",
     "deploy:uat": "cross-env VITE_APP_ENV=uat npm run build && node deploy.js",
-    "deploy:prod": "cross-env VITE_APP_ENV=production npm run build && node deploy.js"
+    "deploy:prod": "cross-env VITE_APP_ENV=production npm run build && node deploy.js",
+    "build:godaddy": "cross-env VITE_APP_ENV=production VITE_CORE_URL= VITE_CONTENT_URL= NODE_ENV=production npm run build && cross-env NODE_ENV=production node scripts/export-static.mjs",
+    "deploy:godaddy": "bash scripts/deploy-godaddy.sh"
   },
   "bin": {
     "create-react-structure": "./bin/create-structure.js"
@@ -22,6 +24,7 @@
     "vite.config.js"
   ],
   "dependencies": {
+    "@emailjs/browser": "^4.4.1",
     "@reduxjs/toolkit": "^2.11.2",
     "@sentry/react": "^11.24.0",
     "clsx": "^2.1.1",

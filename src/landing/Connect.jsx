@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { useContent } from "@content/ContentContext";
 import { buildEnquiry, coreBaseUrl, ORG_TYPES, submitEnquiry } from "./enquiries";
+import { submitWithoutBackend } from "./fallbackSubmit";
 import { trackCta, useDevice } from "./platform";
 import { ArrowRight, Building, Check, GradCap, Pen, Sparkle } from "./icons";
 import { SectionHead } from "./ui";
@@ -100,8 +101,10 @@ export default function Connect() {
     }
     setState({ status: "sending" });
     try {
-      const baseUrl = coreBaseUrl(api.baseUrl);
-      const result = await submitEnquiry(baseUrl, api.endpoints[kind], body);
+      // content.json → api.submissionMode: "api" (service-core) or "emailjs" (Google Sheet + EmailJS, no backend).
+      const result = api.submissionMode === "api"
+        ? await submitEnquiry(coreBaseUrl(api.baseUrl), api.endpoints[kind], body)
+        : await submitWithoutBackend(api, kind, body);
       setState({ status: result === "created" ? "done" : "duplicate", email: body.email });
     } catch (err) {
       setState({ status: "error", message: err.message });
