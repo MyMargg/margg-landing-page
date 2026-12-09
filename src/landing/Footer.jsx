@@ -1,5 +1,6 @@
 import { useContent } from "@content/ContentContext";
 import logo from "@assets/Margg.webp";
+import courses from "@content/courses.json";
 import { Mail, MapPin, Phone, SOCIAL } from "./icons";
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden bg-night px-4 pb-6 pt-20 sm:px-6">
-      <div className="wrap grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="wrap grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <img src={logo} alt="MARGG" width="160" height="47" loading="lazy" className="h-10 w-auto" />
           <p className="mt-4 max-w-xs text-violet-200/70">{footer.tagline}.</p>
@@ -33,6 +34,14 @@ export default function Footer() {
             <li><a className="hover:text-white" href={links.betaRegister} target="_blank" rel="noopener">Student beta</a></li>
             <li><a className="hover:text-white" href="/#features">All features</a></li>
             <li><a className="hover:text-white" href="/#connect">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Courses">
+          <p className="label text-violet-400">Courses</p>
+          <ul className="mt-4 space-y-3 text-violet-100/80">
+            {Object.entries(courses).map(([slug, c]) => (
+              <li key={slug}><a className="hover:text-white" href={`/${slug}`}>{c.heroTitle || c.title}</a></li>
+            ))}
           </ul>
         </nav>
         <address className="not-italic">

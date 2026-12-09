@@ -45,7 +45,7 @@ function escJson(obj) {
 }
 
 export function buildHead(
-  { seo = {}, footer = {} },
+  { seo = {}, footer = {}, faq = [] },
   styleTags = "",
   { url: reqUrl = "/" } = {},
 ) {
@@ -114,6 +114,16 @@ export function buildHead(
     <script type="application/ld+json">${escJson(courseSchema)}</script>`;
   } else {
     canonicalUrl = siteUrl;
+    // Home: the visible FAQ section, as FAQPage structured data (same content, from content.json → faq).
+    if (Array.isArray(faq) && faq.length) {
+      const faqPage = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      };
+      extraSchemas = `
+    <script type="application/ld+json">${escJson(faqPage)}</script>`;
+    }
   }
 
   const url = siteUrl;
@@ -218,6 +228,8 @@ export function buildHead(
     <meta name="robots"             content="${esc(robots)}" />
     <meta name="theme-color"        content="${esc(themeColor)}" />
     <link rel="canonical"           href="${esc(canonicalUrl)}" />
+    <link rel="alternate" hreflang="en-IN" href="${esc(canonicalUrl)}" />
+    <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}" />
 
     <!-- Geo targeting for South India -->
     <meta name="geo.region"         content="IN-KA" />
@@ -239,7 +251,7 @@ export function buildHead(
     <meta property="og:image"       content="${esc(ogImage)}" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt"   content="Margg – Roadmap Based Courses & Best LMS Platform in South India" />
+    <meta property="og:image:alt"   content="MARGG – career roadmaps, coding practice and mock interviews for college students" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image" />
@@ -248,7 +260,7 @@ export function buildHead(
     <meta name="twitter:title"       content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image"       content="${esc(ogImage)}" />
-    <meta name="twitter:image:alt"   content="Margg – Roadmap Based Courses & Best LMS Platform" />
+    <meta name="twitter:image:alt"   content="MARGG – career roadmaps, coding practice and mock interviews for college students" />
 
     <!-- JSON-LD -->
     <script type="application/ld+json">${escJson(orgSchema)}</script>
