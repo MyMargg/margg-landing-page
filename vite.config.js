@@ -13,6 +13,8 @@ export default defineConfig(({ isSsrBuild, command }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
+      // Observability disabled for now; see src/lib/observabilityStub.js.
+      "margg-observability/browser": path.resolve(__dirname, "./src/lib/observabilityStub.js"),
       "@": path.resolve(__dirname, "./src"),
       "@assets": path.resolve(__dirname, "./src/assets"),
       "@constants": path.resolve(__dirname, "./src/constants"),
