@@ -8,9 +8,9 @@ The site is a server-rendered Express app (`server.js`), so it needs a Node host
 2. Environment variables (Production):
    - `VITE_APP_ENV=production` (the forms then post to https://api.margg.xyz/service-core)
    - `NODE_ENV=production`
-   - optional: `VITE_SENTRY_DSN`, `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`, `VITE_RELEASE`, `VITE_CONTENT_URL`, `INTRO_MODE`
-3. `margg-observability` and other `github:MyMargg/...` dependencies: if those repos are private, give Vercel access
-   (GitHub app access to the MyMargg org, or a read-only token in the install step).
+   - optional: `VITE_CONTENT_URL`, `INTRO_MODE`
+3. No private `github:MyMargg/...` dependencies: Vercel can't fetch them. margg-observability was removed on 12 Dec 2026 for
+   this reason (no Sentry/PostHog on the landing page until it is published somewhere Vercel can install from).
 
 ## 2. Domain (GoDaddy → DNS → Manage DNS)
 In Vercel → Project → Domains, add `margg.in` and `www.margg.in`, then at GoDaddy:

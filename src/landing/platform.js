@@ -1,4 +1,4 @@
-// Device detection and analytics for the landing page. Browser-only: call from effects or event handlers.
+// Device detection for the landing page. Browser-only: call from effects or event handlers.
 import { useSyncExternalStore } from "react";
 
 /** "ios" | "android" | "desktop". iPadOS reports itself as a Mac, so a touch Mac counts as iOS. */
@@ -18,11 +18,6 @@ export function storeLink(device, links = {}, nativeApp = {}) {
   return (device === "android" ? links.androidApp : device === "ios" ? links.iosApp : null) || null;
 }
 
-let analytics;
-/** Lazily loads the shared observability client so analytics never blocks first paint. */
-export function trackCta(cta, device) {
-  if (typeof window === "undefined") return;
-  (analytics ??= import("margg-observability/browser"))
-    .then(({ track }) => track("landing_cta_clicked", device ? { cta, device } : { cta }))
-    .catch(() => {});
-}
+// shortcut: analytics removed with margg-observability (its private GitHub repo broke Vercel installs).
+// Call sites stay so CTA tracking can come back by filling this in.
+export function trackCta() {}

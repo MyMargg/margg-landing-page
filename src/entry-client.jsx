@@ -20,33 +20,9 @@ import App from "./App.jsx";
 // Scroll reveals hide content only when JavaScript runs (see .js .reveal in index.css).
 document.documentElement.classList.add("js");
 
-// Sentry + PostHog through the shared package, loaded after the page is interactive. Inactive without keys.
-const observability = () => import("margg-observability/browser");
-const env = import.meta.env.VITE_APP_ENV === "production" ? "prod" : import.meta.env.VITE_APP_ENV === "staging" ? "stage" : "dev";
-window.addEventListener("load", () => {
-  observability().then(({ initBrowserObservability, captureWebVitals }) => {
-    initBrowserObservability({
-      app: "landing-page",
-      sentryDsn: import.meta.env.VITE_SENTRY_DSN,
-      posthogKey: import.meta.env.VITE_POSTHOG_KEY,
-      posthogHost: import.meta.env.VITE_POSTHOG_HOST,
-      release: import.meta.env.VITE_RELEASE || "dev",
-      env,
-      apiOrigins: [/^https:\/\/api\.margg\.xyz\//, /^https:\/\/api\.diwaytech\.in\//, /^http:\/\/localhost:\d+\//],
-    });
-    captureWebVitals();
-  }).catch(() => {});
-}, { once: true });
-
 class ErrorBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch(error) {
-    observability().then(({ Sentry, track }) => {
-      const id = Sentry.captureException(error);
-      track("error_boundary_shown", { route: "/", sentry_event_id: id });
-    }).catch(() => {});
-  }
   render() {
     if (!this.state.failed) return this.props.children;
     return (
