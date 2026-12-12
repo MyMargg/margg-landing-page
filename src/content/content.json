@@ -1,7 +1,7 @@
 {
   "_comment": "Landing page config. Every key here can be overridden remotely (VITE_CONTENT_URL, see margg-landing-page-config) without a redeploy.",
   "links": {
-    "webApp": "https://margg.xyz",
+    "webApp": "https://www.studentmargg.in",
     "betaRegister": "https://margg-beta-testing.web.app/register",
     "iosApp": "",
     "androidApp": ""
