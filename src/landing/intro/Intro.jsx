@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import symbol from "@assets/margg-symbol.png";
 import "./intro.css";
+import { createIntroScore, setSoundMuted, soundMuted } from "./introSound";
 
 const CARDS = ["Every campus.", "Every student.", "One route."];
 const WORD = "MARGG".split("");
@@ -15,10 +16,13 @@ export default function Intro() {
   const root = useRef(null);
   const canvas = useRef(null);
   const [gone, setGone] = useState(false);
+  // idle (no control yet) | blocked (browser needs a tap first) | on | off (muted by the visitor)
+  const [sound, setSound] = useState("idle");
+  const toggleSound = useRef(() => {});
 
   useEffect(() => {
     const html = document.documentElement;
-    let scene, tl, restoreLag, ended = false, cancelled = false;
+    let scene, tl, restoreLag, score = null, played = false, ended = false, cancelled = false;
     const finish = (fast) => {
       if (ended) return;
       ended = true;
@@ -32,6 +36,7 @@ export default function Intro() {
         setGone(true);
       };
       if (fast && el) {
+        score?.stop(0.35);
         tl?.kill();
         el.style.transition = "opacity .35s ease";
         el.style.opacity = "0";
@@ -60,6 +65,29 @@ export default function Intro() {
       const cards = q(".intro-card");
       const glints = q(".intro-glint");
       tl = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => finish(false) });
+
+      // Sound: the score is scheduled on the timeline's clock. Browsers usually keep audio locked until a tap,
+      // so the Sound button unlocks it and the score joins at the current frame.
+      const startScore = () => {
+        if (played || ended || !score) return;
+        played = true;
+        score.play(tl.time());
+        setSound("on");
+      };
+      const arm = () => {
+        const s = (score = createIntroScore());
+        if (!s) return;
+        s.ctx.addEventListener("statechange", () => { if (s === score && s.ctx.state === "running") startScore(); });
+        if (s.ctx.state === "running") startScore(); else setSound("blocked");
+      };
+      toggleSound.current = () => {
+        if (ended) return;
+        if (played) { score.stop(0.25); score = null; played = false; setSoundMuted(true); setSound("off"); return; }
+        setSoundMuted(false);
+        if (!score) arm();
+        score?.ctx.resume().catch(() => {});
+      };
+      if (soundMuted()) setSound("off"); else arm();
 
       // A title card: a light glint travels across and wipes the words in; out the same way.
       const card = (i, at, hold) => {
@@ -123,6 +151,7 @@ export default function Intro() {
       window.removeEventListener("wheel", skip);
       window.removeEventListener("touchmove", skip);
       tl?.kill();
+      score?.stop(0.1);
       scene?.dispose();
       restoreLag?.();
     };
@@ -130,7 +159,8 @@ export default function Intro() {
 
   if (gone) return null;
   return (
-    <div ref={root} className="intro-overlay" onClick={skipIntro}>
+    // Sound is on by default; if the browser held it back, the first tap anywhere starts it instead of skipping.
+    <div ref={root} className="intro-overlay" onClick={() => (sound === "blocked" ? toggleSound.current() : skipIntro())}>
       <canvas ref={canvas} className="intro-canvas" aria-hidden="true" />
       <div className="intro-vignette" aria-hidden="true" />
       <div className="intro-cards" aria-hidden="true">
@@ -158,6 +188,18 @@ export default function Intro() {
       <div className="intro-bar intro-bar-top" aria-hidden="true" />
       <div className="intro-bar intro-bar-bottom" aria-hidden="true" />
       <div className="intro-grain" aria-hidden="true" />
+      {sound !== "idle" && (
+        <button
+          type="button"
+          className={`intro-sound ${sound === "on" ? "is-on" : ""}`}
+          // Its own clicks and keys must not reach the overlay's "any input skips" handlers.
+          onClick={(e) => { e.stopPropagation(); toggleSound.current(); }}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
+          <span className="intro-eq" aria-hidden="true"><i /><i /><i /></span>
+          {sound === "on" ? "Mute" : sound === "blocked" ? "Tap for sound" : "Play sound"}
+        </button>
+      )}
       <button type="button" className="intro-skip" onClick={skipIntro}>Skip intro</button>
     </div>
   );
