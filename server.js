@@ -66,8 +66,8 @@ function securityHeaders(inlineScript) {
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'sha256-${hash}' 'sha256-${INTRO_GATE_HASH}' https://*.posthog.com`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self' data:", // Vite inlines the small extended-Latin Lato files
     "img-src 'self' data: blob: https:",
     `connect-src 'self' ${API_ORIGINS.join(" ")} https://*.posthog.com https://*.sentry.io`,
     "worker-src 'self' blob:",

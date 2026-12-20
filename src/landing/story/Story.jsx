@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Reveal, SectionHead } from "../ui";
 import {
   CodeW,
 } from "./widgets";
-import { BadgeApp, CertApp, CourseApp, DiscussApp, QuizApp, FlashApp, InterviewApp, LeaderApp, RoadmapApp, StreakApp, TodayApp } from "./appWidgets";
+// The app moments load after the page: they are drawn in the browser only (below), so they stay out of the first load.
+const fromApp = (name) => lazy(() => import("./appWidgets").then((m) => ({ default: m[name] })));
+const fromLive = (name) => lazy(() => import("./liveWidgets").then((m) => ({ default: m[name] })));
+const [RoadmapApp, CourseApp, DiscussApp, FlashApp, QuizApp, InterviewApp, StreakApp, BadgeApp, LeaderApp, CertApp] =
+  ["RoadmapApp", "CourseApp", "DiscussApp", "FlashApp", "QuizApp", "InterviewApp", "StreakApp", "BadgeApp", "LeaderApp", "CertApp"].map(fromApp);
+const [CommunityApp, RecallApp, TodayLiveApp] = ["CommunityApp", "RecallApp", "TodayLiveApp"].map(fromLive);
 
 // Every stop is a feature that ships in the student web app (student-web: tourSteps, services/*, components/*).
 const CHAPTERS = ["Learn", "Revise", "Practise", "Stay on track"];
@@ -11,15 +16,17 @@ const STEPS = [
   { ch: 0, W: RoadmapApp, title: "A roadmap built for you", body: "Answer a few questions about where you want to go. MARGG picks your career roadmap and lays out every course on it, in order. Finish a course and your avatar hops to the next one.", points: ["Career questions → personalised roadmap", "Starter Kit, Courses and Add Ons, in order", "The next course unlocks the moment you land on it"] },
   { ch: 0, W: CourseApp, title: "Weekly modules, released by your college", body: "Each week opens a new module of short videos, readings and resources. Finish one week and the next unlocks, on your college’s schedule.", points: ["Secure video lessons and reading chapters", "Resources, assignments and course reviews", "Know the moment a new week unlocks"] },
   { ch: 0, W: DiscussApp, title: "Ask, answer and take notes", body: "Every chapter has its own discussion. Ask a question, mention a classmate, react, and get answers from your tutor. Your notes sit right next to the lesson.", points: ["Chapter discussions with @mentions and reactions", "Replies from tutors and classmates", "Private notes on every chapter"] },
+  { ch: 0, W: CommunityApp, title: "A community for your college", body: "Ask a question, share a win or post a resource. Classmates and tutors answer, and Margo, the community owl, answers from the chapters you have finished.", points: ["Questions, wins and resources in one feed", "Margo answers with the exact video moment", "Accepted answers earn XP"] },
   { ch: 1, W: FlashApp, title: "Flashcards for every module", body: "Flip, revise and save the tricky ones. New sets unlock as you finish a module’s topics.", points: ["Sets for every module on your roadmap", "Save cards to revise later", "Counts toward your daily streak"] },
   { ch: 1, W: QuizApp, title: "Quizzes that tell you what stuck", body: "Test yourself after each chapter. See your score straight away, review every answer and earn XP.", points: ["Instant score and full answer summary", "Quiz history for every attempt", "XP for every quiz you pass"] },
+  { ch: 1, W: RecallApp, title: "Daily Recall, a level a day", body: "When nothing new is left, Daily Recall keeps the streak alive: three quick games from your finished chapters, plus interview English. Every fifth level is an interview round.", points: ["Eight games: match, memory, fill the blank and more", "Questions come back just before you forget them", "1,000+ English and interview questions"] },
   { ch: 2, W: CodeW, title: "Real coding practice", body: "Solve problems in your browser in JavaScript, Python, C, C++ or Java. Run on the examples, then submit to check every hidden test.", points: ["5 languages, starter code included", "Run examples, submit against every test", "Your full submission history"] },
   { ch: 2, W: InterviewApp, title: "AI mock interviews with MARK", body: "Meet MARK, your interviewer. He asks questions for the role you choose, listens while you answer out loud, and gives honest feedback on every answer.", points: ["Questions for your chosen role", "Answer by speaking, transcribed for you", "Feedback on every answer"] },
+  { ch: 3, W: TodayLiveApp, title: "A plan for today", body: "Home says exactly what to do next. New lessons come first, then today’s Daily Recall level, then the problem of the day. Any one of them keeps the streak.", points: ["The one thing to do next, always on top", "A streak ring that earns freezes for missed days", "Focus timer and notifications for what’s new"] },
   { ch: 3, W: StreakApp, title: "Streaks that keep you going", body: "Learn something every day. A lesson, a quiz or a flashcard set counts. Your calendar shows every day you showed up.", points: ["Daily streak on India time", "Streak calendar and weekly summary", "A celebration when today is done"] },
   { ch: 3, W: BadgeApp, title: "XP, levels and badges", body: "Everything you do earns XP. Level up and unlock badges like Fast Finisher and Problem Solver, each with its own animation and sound.", points: ["XP and levels for real progress", "Badge ladders with celebrations", "All of it in My Achievements"] },
   { ch: 3, W: LeaderApp, title: "A leaderboard for your college", body: "See where you stand among classmates and climb by learning, practising and keeping your streak.", points: ["Ranked by XP within your college", "Your rank on Home", "Analytics on your own progress"] },
   { ch: 3, W: CertApp, title: "Certificates you can share", body: "Finish a course and your certificate is generated on the spot. Download the PDF, then watch your avatar hop to the next course on your roadmap.", points: ["Certificate PDF for every course", "All certificates on your profile", "The next course unlocks as you land"] },
-  { ch: 3, W: TodayApp, title: "A plan for today", body: "Home tells you exactly what to do next: three small wins for the day, a focus timer, and notifications when something new arrives.", points: ["Today’s plan: three small wins", "Focus timer that never leaves the course", "Notifications for modules, replies and badges"] },
 ];
 
 // The app moments are decorative (inert, aria-hidden) and full of sample data, so they render in the browser
@@ -29,8 +36,20 @@ const useOnClient = () => useSyncExternalStore(noop, () => true, () => false);
 
 export default function Story() {
   const client = useOnClient();
+  const section = useRef(null);
+  const [near, setNear] = useState(false);
   const [active, setActive] = useState(0);
   const steps = useRef([]);
+
+  // Fetch the app moments on the first scroll (the walkthrough starts a screen down) or once it is in view, so they
+  // never compete with the first paint.
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && go());
+    const go = () => { setNear(true); io.disconnect(); window.removeEventListener("scroll", go); };
+    io.observe(section.current);
+    window.addEventListener("scroll", go, { passive: true });
+    return go;
+  }, []);
 
   // The stop crossing the middle of the viewport is the active one.
   useEffect(() => {
@@ -44,11 +63,11 @@ export default function Story() {
   const chapter = STEPS[active].ch;
 
   return (
-    <section id="story" className="section relative" aria-labelledby="story-title">
+    <section ref={section} id="story" className="section relative" aria-labelledby="story-title">
       <div className="wrap">
         <SectionHead index="01" label="Inside the web app" id="story-title"
           title={<>Everything a student needs. <span className="text-route">In one place.</span></>}>
-          Twelve moments from the MARGG student web app, from the first roadmap to the first certificate. All of it is live today.
+          {STEPS.length} moments from the MARGG student web app, from the first roadmap to the first certificate. All of it is live today.
         </SectionHead>
 
         <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-16">
@@ -72,7 +91,7 @@ export default function Story() {
                   </ul>
                   {/* Phones and tablets: the moment sits under its text */}
                   <div className="stage-frame relative mt-8 h-[30rem] overflow-hidden lg:hidden" aria-hidden="true" inert>
-                    {client && <W on={active === i} />}
+                    {client && near && <Suspense fallback={null}><W on={active === i} /></Suspense>}
                   </div>
                 </li>
               );
@@ -94,7 +113,7 @@ export default function Story() {
                 <div className="relative flex-1">
                   {STEPS.map(({ W, title }, i) => (
                     <div key={title} className={`absolute inset-0 transition-[opacity,transform,filter] duration-700 ease-[var(--ease-out-expo)] ${active === i ? "opacity-100" : "pointer-events-none scale-[0.97] opacity-0 blur-sm"}`}>
-                      {client && <W on={active === i} />}
+                      {client && near && <Suspense fallback={null}><W on={active === i} /></Suspense>}
                     </div>
                   ))}
                 </div>

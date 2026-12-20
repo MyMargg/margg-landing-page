@@ -8,9 +8,8 @@
     <!-- Critical intro styles: the overlay must be styled on first paint, before any bundle (no logo flash). -->
     <style>.intro-overlay{display:none}html.intro{overflow:hidden}html.intro .intro-overlay{display:block;position:fixed;inset:0;z-index:100;background:#05010d}.intro-mark,.intro-card,.intro-letter,.intro-tag,.intro-beta,.intro-glint,.intro-skip{visibility:hidden}</style>
     <!-- Preconnect to font origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/lato-400-DXRmO6t1.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/lato-900-VL-2tOya.woff2" crossorigin />
     <!-- PWA meta -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
@@ -18,11 +17,11 @@
       content="black-translucent"
     />
     <!--ssr-head-->
-    <script type="module" crossorigin src="/assets/index-D5WnVKVp.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/redux-CYli2Cuy.js">
-    <link rel="modulepreload" crossorigin href="/assets/vendor-DSlRk2Al.js">
-    <link rel="modulepreload" crossorigin href="/assets/styles-CKLCibTP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-C3RZXz8g.css">
+    <script type="module" crossorigin src="/assets/index-BSwoYEJB.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/redux-DYKANAcS.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-BnoNQ7p6.js">
+    <link rel="modulepreload" crossorigin href="/assets/styles-CMRLBijx.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C7hEaGhl.css">
   </head>
   <body style="background: #090215">
     <div id="root"><!--ssr-html--></div>

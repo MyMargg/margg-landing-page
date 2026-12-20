@@ -8,9 +8,8 @@
     <!-- Critical intro styles: the overlay must be styled on first paint, before any bundle (no logo flash). -->
     <style>.intro-overlay{display:none}html.intro{overflow:hidden}html.intro .intro-overlay{display:block;position:fixed;inset:0;z-index:100;background:#05010d}.intro-mark,.intro-card,.intro-letter,.intro-tag,.intro-beta,.intro-glint,.intro-skip{visibility:hidden}</style>
     <!-- Preconnect to font origins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/lato-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fonts/lato-900.woff2" crossorigin />
     <!-- PWA meta -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta

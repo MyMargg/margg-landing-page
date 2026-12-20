@@ -105,6 +105,8 @@
     #ffffff 88.82%
   );
   --sem-curriculum-quiz-card-shadow: 0px -2px 4px 0px #d3c4ef4d inset;
+  --sem-curriculum-quiz-card-failed-bg: linear-gradient(0deg, rgba(232, 110, 104, 0.4) -77.52%, #ffffff 88.82%);
+  --sem-curriculum-score-card-failed-shadow: 0px 10px 10px 0px #e86e6820 inset, 0px 4px 4px 0px #5013c014;
   --sem-curriculum-score-card-shadow:
     0px 10px 10px 0px #93d8b420 inset, 0px 4px 4px 0px #5013c014;
   --sem-curriculum-chapter-active-bg: rgba(238, 231, 249, 0.7);
@@ -198,6 +200,10 @@
   --sem-utility-nav-shadow: 0px 4px 4px 0px #5013c014;
   --sem-utility-inner-shadow: 0px 4px 4px 0px #5013c012 inset;
   --sem-utility-card-shadow: 0 1px 2px rgba(48, 11, 115, 0.06), 0 14px 34px -16px rgba(48, 11, 115, 0.28);
+  /* The brand hero (home welcome, assignment header): deep violet with a warm glow top-right. */
+  --sem-utility-hero-gradient: radial-gradient(60% 120% at 100% 0%, rgba(255, 210, 122, 0.22) 0%, transparent 55%),
+    radial-gradient(50% 90% at 0% 100%, rgba(176, 149, 227, 0.35) 0%, transparent 60%),
+    linear-gradient(120deg, #230755 0%, #4512a8 55%, #6b3fd0 100%);
   --sem-utility-card-border: rgba(255, 255, 255, 0.8);
   --sem-utility-card-bg: rgba(255, 255, 255, 0.64);
   --sem-utility-divider-line: #300b7366;
@@ -229,6 +235,8 @@
     rgba(16, 104, 79, 0.42) -77.52%,
     rgba(42, 14, 90, 0.94) 88.82%
   );
+  --sem-curriculum-quiz-card-failed-bg: linear-gradient(0deg, rgba(150, 36, 40, 0.45) -77.52%, rgba(42, 14, 90, 0.94) 88.82%);
+  --sem-curriculum-score-card-failed-shadow: 0px 10px 10px 0px rgba(150, 36, 40, 0.2) inset, 0px 4px 4px 0px rgba(9, 2, 21, 0.2);
   --sem-curriculum-quiz-card-shadow:
     0px -2px 4px 0px rgba(129, 95, 196, 0.22) inset,
     0px 6px 14px 0px rgba(9, 2, 21, 0.18);
@@ -329,6 +337,20 @@
 
 /* Tailwind design-token bridge: generates bg-canvas, text-content, etc. */
 @theme inline {
+  /* Streak fire and ice, and one hue per kind of quest in Today's plan */
+  --color-flame-shade200: #ffe7ad;
+  --color-flame-shade400: #ffb547;
+  --color-flame-shade500: #ff7a2f;
+  --color-flame-shade700: #b8400a;
+  --color-ice-shade200: #dcefff;
+  --color-ice-shade400: #8cc4ff;
+  --color-ice-shade500: #3d8ef0;
+  --color-ice-shade700: #0f4fa8;
+  --color-quest-lesson: #6b3fd0;
+  --color-quest-quiz: #d9790b;
+  --color-quest-cards: #cf3f8f;
+  --color-quest-recall: #5013c0;
+  --color-quest-problem: #1f6fe0;
   --color-canvas: var(--sem-bg-primary);
   --color-surface: var(--sem-surface-1);
   --color-surface-raised: var(--sem-surface-2);
@@ -393,6 +415,15 @@
 
   .curriculum-score-card {
     box-shadow: var(--sem-curriculum-score-card-shadow);
+  }
+
+  .curriculum-quiz-card-failed {
+    background: var(--sem-curriculum-quiz-card-failed-bg);
+    color: var(--sem-text-primary);
+  }
+
+  .curriculum-score-card-failed {
+    box-shadow: var(--sem-curriculum-score-card-failed-shadow);
   }
 
   .curriculum-chapter-active {

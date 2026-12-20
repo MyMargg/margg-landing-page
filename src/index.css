@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts/fonts.css";
 /* student-web tokens and utilities, so the vendored app components (src/landing/app) render as in the app */
 @import "./landing/app/styles/theme.css";
 @import "./landing/app/styles/app.css";

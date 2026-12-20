@@ -1,0 +1,49 @@
+/* Living flame and snowflake: slow, layered loops. Static when the student prefers reduced motion. */
+.live-icon { display: block; overflow: visible; }
+.live-icon g, .live-icon path, .live-icon circle { transform-box: fill-box; }
+.live-flame-body, .live-flame-core { transform-origin: 50% 100%; }
+.live-flake-spin { transform-origin: 50% 50%; }
+.live-flame-low { filter: saturate(0.82); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-flame-body { animation: live-sway 4.6s ease-in-out infinite; }
+  .live-flame-core { animation: live-core 3.4s ease-in-out infinite; }
+  .live-flame-low .live-flame-body { animation-duration: 6.5s; }
+  .live-flame-low .live-flame-core { animation: live-smoulder 5s ease-in-out infinite; }
+  .live-ember { opacity: 0; animation: live-ember 4.8s ease-out infinite; }
+  .live-flake-spin { animation: live-spin 22s linear infinite; }
+  .live-flake-glint { animation: live-glint 4.5s ease-in-out infinite; }
+  .live-fleck { opacity: 0; animation: live-fleck 6s ease-in infinite; }
+}
+/* Ember and fleck delays are negative so a fresh mount is already mid-loop. */
+.live-ember:nth-of-type(2), .live-fleck:nth-of-type(2) { animation-delay: -1.7s; }
+.live-ember:nth-of-type(3), .live-fleck:nth-of-type(3) { animation-delay: -3.3s; }
+
+@keyframes live-sway {
+  0%, 100% { transform: skewX(-2.5deg) scale(1, 1); }
+  30% { transform: skewX(2deg) scale(0.97, 1.05); }
+  60% { transform: skewX(-1deg) scale(1.02, 0.97); }
+  80% { transform: skewX(3deg) scale(0.98, 1.03); }
+}
+@keyframes live-core {
+  0%, 100% { transform: skewX(3deg) scale(1, 0.96); }
+  45% { transform: skewX(-4deg) scale(0.93, 1.12); }
+  75% { transform: skewX(1deg) scale(1.04, 0.92); }
+}
+@keyframes live-smoulder {
+  0%, 100% { transform: scale(0.82, 0.62); opacity: 0.85; }
+  50% { transform: scale(0.95, 0.82); opacity: 1; }
+}
+@keyframes live-ember {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  18% { opacity: 1; }
+  60% { transform: translate(-5px, -26px) scale(0.8); opacity: 0.8; }
+  100% { transform: translate(4px, -46px) scale(0.2); opacity: 0; }
+}
+@keyframes live-spin { to { transform: rotate(360deg); } }
+@keyframes live-glint { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes live-fleck {
+  0% { transform: translate(0, -6px); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(6px, 40px) rotate(90deg); opacity: 0; }
+}
