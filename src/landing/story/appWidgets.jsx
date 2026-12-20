@@ -2,7 +2,7 @@
 // through the same service calls they make in the app. `on` remounts them so their own animations replay.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import RoadmapPath from "../app/components/roadmapJourney/RoadmapPath";
-import { Greeting, StatTiles, TodayPlan, useHomeData } from "../app/components/home/HomeWidgets";
+import { Greeting, useHomeData } from "../app/components/home/HomeWidgets";
 import LeaderboardList from "../app/components/leaderboard/LeaderboardList";
 import BadgesXPBarV2 from "../app/components/milestones/BadgesXPBarV2";
 import { AnimatePresence, motion } from "motion/react";
@@ -18,18 +18,22 @@ import "../app/modules/mockInterview/mockInterview.css";
 import certificateImage from "../app/images/certificate-sample.jpg";
 import { Download, Play, Trophy } from "../icons";
 
-/** Renders children at their natural size (`width` in px) and scales them down to fit the box, like a screenshot. */
+/** Renders children at their natural size (`width` in px at a 16px root) and scales them to fit the box, like a screenshot.
+ * The page's root font grows on big screens (index.css), so the width grows with it: the app's rem-sized layouts keep their shape. */
 export function Fit({ width, children, className = "", align = "top" }) {
   const outer = useRef(null);
   const inner = useRef(null);
   const [scale, setScale] = useState(1);
   const [top, setTop] = useState(0);
+  const [rem, setRem] = useState(1);
   useLayoutEffect(() => {
     const measure = () => {
       const o = outer.current, i = inner.current;
       if (!o || !i || !o.clientHeight || !i.scrollHeight) return; // hidden copy (phones vs desktop): nothing to fit
+      const r = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+      setRem(r);
       // Up to 1.6× so 4K and ultrawide stages fill out, like a sharp screenshot scaled to the frame.
-      const s = Math.min(1.6, o.clientWidth / width, o.clientHeight / i.scrollHeight);
+      const s = Math.min(1.6, o.clientWidth / (width * r), o.clientHeight / i.scrollHeight);
       setScale(s);
       setTop(align === "center" ? Math.max(0, (o.clientHeight - i.scrollHeight * s) / 2) : 0);
     };
@@ -42,7 +46,7 @@ export function Fit({ width, children, className = "", align = "top" }) {
   }, [width, align]);
   return (
     <div ref={outer} className={`relative h-full w-full overflow-hidden ${className}`}>
-      <div ref={inner} className="absolute left-1/2 origin-top" style={{ width, top, transform: `translateX(-50%) scale(${scale})` }}>
+      <div ref={inner} className="absolute left-1/2 origin-top" style={{ width: width * rem, top, transform: `translateX(-50%) scale(${scale})` }}>
         {children}
       </div>
     </div>
@@ -50,7 +54,7 @@ export function Fit({ width, children, className = "", align = "top" }) {
 }
 
 /** The student app's page background, so light components sit on what they sit on in the app. */
-const AppCanvas = ({ children, className = "" }) => (
+export const AppCanvas = ({ children, className = "" }) => (
   <div className={`rounded-[1.75rem] bg-[linear-gradient(180deg,#f7f3fd_0%,#ede4fa_100%)] p-5 text-content shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9)] ${className}`}>{children}</div>
 );
 
@@ -87,26 +91,6 @@ export function StreakApp({ on }) {
   return (
     <div className="h-full p-5">
       <Fit width={720} align="center"><StreakInner key={on ? "on" : "off"} /></Fit>
-    </div>
-  );
-}
-
-/** Home: stat tiles and Today's plan (components/home/HomeWidgets StatTiles + TodayPlan). */
-const COURSE = { courseTitle: "Full-Stack Web Development", currentChapter: { chapterId: 8, title: "Error-handling middleware" } };
-function TodayInner() {
-  const data = useHomeData();
-  const noop = () => {};
-  return (
-    <div className="flex flex-col gap-4">
-      <StatTiles data={data} />
-      <TodayPlan data={data} course={COURSE} onResume={noop} onOpen={noop} />
-    </div>
-  );
-}
-export function TodayApp({ on }) {
-  return (
-    <div className="h-full p-5">
-      <Fit width={600} align="center"><AppCanvas><TodayInner key={on ? "on" : "off"} /></AppCanvas></Fit>
     </div>
   );
 }

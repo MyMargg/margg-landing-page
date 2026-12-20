@@ -1,0 +1,25 @@
+/* Today's plan: slow ambient loops for the streak reactor and the quest art. */
+/* The button's click area covers the whole card, so only the face inside it moves: a moving button would pull the area back. */
+.plan-press { box-shadow: 0 4px 0 0 var(--edge, rgba(28, 7, 67, 0.28)); transition: transform 0.12s, box-shadow 0.12s; }
+button:hover > .plan-press { transform: translateY(1px); box-shadow: 0 3px 0 0 var(--edge, rgba(28, 7, 67, 0.28)); }
+button:active > .plan-press { transform: translateY(4px); box-shadow: 0 0 0 0 var(--edge, rgba(28, 7, 67, 0.28)); }
+
+.plan-fan > * { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transform: rotate(var(--r)) translate(var(--x), var(--y)); }
+.group:hover .plan-fan > * { transform: rotate(calc(var(--r) * 1.7)) translate(calc(var(--x) * 1.5), calc(var(--y) - 0.35rem)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan-glow { animation: plan-breathe 6s ease-in-out infinite; }
+  .plan-today-segment { animation: plan-wait 2.8s ease-in-out infinite; }
+  .plan-float { animation: plan-float 5.5s ease-in-out infinite; }
+  .plan-pulse { animation: plan-pulse 3.6s ease-out infinite; }
+  .plan-pulse:nth-child(2) { animation-delay: -1.8s; }
+  .plan-type > * { animation: plan-type 6s ease-in-out infinite; transform-origin: 0 50%; }
+  .plan-type > :nth-child(2) { animation-delay: 0.35s; }
+  .plan-type > :nth-child(3) { animation-delay: 0.7s; }
+  .plan-type > :nth-child(4) { animation-delay: 1.05s; }
+}
+@keyframes plan-breathe { 0%, 100% { opacity: 0.55; transform: scale(0.94); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes plan-wait { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes plan-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45rem); } }
+@keyframes plan-pulse { from { transform: scale(1); opacity: 0.5; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes plan-type { 0%, 5% { transform: scaleX(0); } 25%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
