@@ -1,5 +1,6 @@
 import { useContent } from "@content/ContentContext";
 import logo from "@assets/Margg.webp";
+import { NewYear2027, NewYearMark } from "./newYear/NewYear";
 import courses from "@content/courses.json";
 import { Mail, MapPin, Phone, SOCIAL } from "./icons";
 
@@ -11,7 +12,10 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-night px-4 pb-6 pt-20 sm:px-6">
       <div className="wrap grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <img src={logo} alt="MARGG" width="160" height="47" loading="lazy" className="h-10 w-auto" />
+          <div className="flex items-start gap-2.5">
+            <NewYearMark dark span="30%" tipX="20.2%" tipY="2%"><img src={logo} alt="MARGG" width="160" height="47" loading="lazy" className="h-10 w-auto" /></NewYearMark>
+            <NewYear2027 dark className="mt-[4.5px] [--ny-height:19px]" />
+          </div>
           <p className="mt-4 max-w-xs text-violet-200/70">{footer.tagline}.</p>
           <ul className="mt-6 flex gap-2">
             {(footer.socialLinks ?? []).map((s) => {

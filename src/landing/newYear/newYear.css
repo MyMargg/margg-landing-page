@@ -1,0 +1,27 @@
+/* New Year look for the Margg logo (see NewYear.jsx). Everything rests in its final state; the animation plays once,
+   in under 3 seconds, and not at all for people who ask for less motion. */
+.ny { --ny-a: #5013c0; --ny-b: #b095e3; --ny-c: #7a4fd6; --ny-hi: #b095e3; --ny-mid: #5013c0; --ny-fold: #300b73; }
+.ny--dark, .dark .ny, [data-theme="dark"] .ny { --ny-a: #fff; --ny-b: #b095e3; --ny-c: #d2b4ff; --ny-hi: #fff; --ny-mid: #d2b4ff; --ny-fold: #8c63d6; }
+.ny-mark { position: relative; display: inline-flex; flex: none; }
+.ny-lift { display: inline-flex; }
+.ny-sky { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; max-width: none; }
+.ny-2027 { display: inline-block; height: var(--ny-height, 14.5px); width: auto; aspect-ratio: 64 / 21.2; flex: none; overflow: visible; max-width: none; }
+.ny-stop-1 { stop-color: var(--ny-hi); }
+.ny-stop-2 { stop-color: var(--ny-mid); }
+.ny-stop-3 { stop-color: var(--ny-fold); }
+.ny-digit path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+.ny-spark { fill: var(--ny-a); }
+.ny-spark--1 { fill: var(--ny-b); }
+.ny-spark--2 { fill: var(--ny-c); }
+.ny-trail { fill: none; stroke: var(--ny-b); stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 0.4 1; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ny-lift { animation: ny-lift 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .ny-trail { animation: ny-trail 0.4s 0.12s ease-out both; }
+  .ny-burst { animation: ny-burst 0.95s var(--ny-delay) cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .ny-digit path { animation: ny-draw 0.6s var(--ny-delay) cubic-bezier(0.65, 0, 0.35, 1) both; }
+}
+@keyframes ny-lift { 0% { transform: none; } 22% { transform: translateY(6%) scale(1.02, 0.97); } 50% { transform: translateY(-6%); } 100% { transform: none; } }
+@keyframes ny-trail { 0% { stroke-dashoffset: 0.4; opacity: 1; } 80% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ny-burst { 0% { transform: scale(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: scale(1.22); } 100% { transform: none; opacity: 1; } }
+@keyframes ny-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
