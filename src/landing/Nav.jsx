@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useContent } from "@content/ContentContext";
 import logo from "@assets/Margg.webp";
+import { NewYear2027, NewYearMark } from "./newYear/NewYear";
 import { trackCta, useDevice } from "./platform";
 import { ArrowRight, Close } from "./icons";
 
@@ -37,8 +38,9 @@ export default function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <nav aria-label="Main"
         className={`mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ${scrolled || open ? "border-white/12 bg-[rgba(12,4,26,0.82)] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"}`}>
-        <a href="/#top" className="flex items-center" aria-label="MARGG home">
-          <img src={logo} alt="" width="110" height="33" className="h-7 w-auto" />
+        <a href="/#top" className="flex items-start gap-2" aria-label="MARGG home">
+          <NewYearMark dark span="30%" tipX="20.2%" tipY="2%"><img src={logo} alt="" width="110" height="33" className="h-7 w-auto" /></NewYearMark>
+          <NewYear2027 dark className="mt-[3px] [--ny-height:13.5px]" />
         </a>
 
         <ul className="hidden items-center lg:flex">
